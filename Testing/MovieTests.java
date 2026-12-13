@@ -117,4 +117,44 @@ public class MovieTests {
         }
 
     }
+
+    public static void testNameValidation() {
+
+        System.out.println("Running Test: testNameValidation");
+
+        Movie.viewMovies(MovieProg.getMovies());
+
+        //create a test movie array
+        Movie[] testMovies = {
+                new Movie("Batman", 10, 12.99),
+                new Movie("Superman", 25, 13.99),
+                new Movie("Spongebob", 20, 10.99)
+        };
+
+        // Reset booking data
+        MovieProg.bookingCount = 0;
+        MovieProg.bookings = new Booking[100];
+
+        // Movie 1, 2 tickets, empty name, invalid name, valid name
+        String testInput = "1\n2\n\nNathan123\nNathan\n";
+        
+        Scanner testScanner = new Scanner(testInput);
+
+        // Call the booktickets method with the test movie array and test scanner
+        Booking.booktickets(testMovies, testScanner);
+        
+        if (MovieProg.bookingCount == 1
+                && MovieProg.bookings[0] != null
+                && testMovies[0].availableSeats == 8) {
+
+            System.out.println("testNameValidation PASSED");
+            passed++;
+
+        } else {
+
+            System.out.println("testNameValidation FAILED");
+            failed++;
+        }
+    }
+
 }
