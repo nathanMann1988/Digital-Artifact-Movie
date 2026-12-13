@@ -1,0 +1,51 @@
+package cinema;
+import java.util.Scanner;
+
+public class Movie {
+
+    public int availableSeats;
+    public String title;
+    public double ticketPrice;
+
+    // Constructor
+    public Movie(String title, int availableSeats, double ticketPrice) {
+        this.title = title;
+        this.availableSeats = availableSeats;
+        this.ticketPrice = ticketPrice;
+    }
+
+    // Method to display menu
+    public static int displayMenu(Scanner userinput) {
+        //Scanner userinput = new Scanner(System.in);
+
+        System.out.println("==========Cinema Booking=========");
+        System.out.println("1 - View Movies");
+        System.out.println("2 - Book Tickets");
+        System.out.println("3 - View Bookings");
+        System.out.println("4 - Exit");
+
+        System.out.println("Enter Choice: ");
+        int userchoice = userinput.nextInt();
+        userinput.nextLine();
+
+        //userinput.close();
+        return userchoice;
+
+    }
+
+    // Method to view available movies
+    public static void viewMovies(Movie[] movies) {
+
+        System.out.println("=====Available Movies=====");
+
+        for (int i = 0; i < movies.length; i++) {
+            System.out.println((i + 1) + "." + movies[i].title);
+            System.out.println("Seats Available: " + movies[i].availableSeats);
+            System.out.println("Ticket Price: " + movies[i].ticketPrice);
+            System.out.println();
+        }
+
+    }
+    
+
+}
