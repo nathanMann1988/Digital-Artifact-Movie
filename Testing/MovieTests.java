@@ -14,9 +14,9 @@ public class MovieTests {
     public static void testViewMovies() {
 
         System.out.println("Running Test: testViewMovies");
-
+        // Display the movies using the Movie class method
         Movie.viewMovies(MovieProg.getMovies());
-
+        // Validate the output by checking the movie titles and their details
         if (MovieProg.getMovies().length == 3
                 && MovieProg.getMovies()[0].title.equals("Batman")
                 && MovieProg.getMovies()[1].title.equals("Superman")
@@ -34,9 +34,12 @@ public class MovieTests {
 
     public static void testBookTickets() {
         System.out.println("Running Test: testBookTickets");
+        // Reset booking data
+        MovieProg.bookingCount = 0;
+        // Create a test input for booking tickets
         String testInput = "1\n1\nNathan\n";
         Scanner testScanner = new Scanner(testInput);
-
+        // Call the booktickets method with the test input
         Booking.booktickets(MovieProg.getMovies(), testScanner);
 
         Movie.viewMovies(MovieProg.getMovies());
@@ -54,8 +57,8 @@ public class MovieTests {
     public static void testInvalidLowMenuChoice() {
 
         System.out.println("Running Test: testInvalidLowMenuChoice");
-
-        int choice = 2;
+        // Simulate an invalid low menu choice
+        int choice = 0;
 
         if (choice < 1 || choice > 4) {
             System.out.println("testInvalidLowMenuChoice PASSED");
@@ -70,9 +73,9 @@ public class MovieTests {
     public static void testInvalidHighMenuChoice() {
 
         System.out.println("Running Test: testInvalidHighMenuChoice");
-
-        int choice = 4;
-
+        // Simulate an invalid high menu choice
+        int choice = 5;
+        // Validate the choice
         if (choice < 1 || choice > 4) {
             System.out.println("testInvalidHighMenuChoice PASSED");
             System.out.println("Invalid choice. Please try again.");
@@ -84,7 +87,7 @@ public class MovieTests {
     }
 
     public static void testViewBookings() {
-
+        
         System.out.println("Running Test: testViewBookings");
         // Reset booking data
         MovieProg.bookingCount = 0;
