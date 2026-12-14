@@ -87,7 +87,7 @@ public class MovieTests {
     }
 
     public static void testViewBookings() {
-        
+
         System.out.println("Running Test: testViewBookings");
         // Reset booking data
         MovieProg.bookingCount = 0;
@@ -127,7 +127,7 @@ public class MovieTests {
 
         Movie.viewMovies(MovieProg.getMovies());
 
-        //create a test movie array
+        // create a test movie array
         Movie[] testMovies = {
                 new Movie("Batman", 10, 12.99),
                 new Movie("Superman", 25, 13.99),
@@ -140,12 +140,12 @@ public class MovieTests {
 
         // Movie 1, 2 tickets, empty name, invalid name, valid name
         String testInput = "1\n2\n\n123\nNathan\n";
-        
+
         Scanner testScanner = new Scanner(testInput);
 
         // Call the booktickets method with the test movie array and test scanner
         Booking.booktickets(testMovies, testScanner);
-        
+
         if (MovieProg.bookingCount == 1
                 && MovieProg.bookings[0] != null
                 && testMovies[0].availableSeats == 8) {
@@ -160,4 +160,22 @@ public class MovieTests {
         }
     }
 
+    public static void testInvalidMenuChoice() {
+
+        System.out.println("Running Test: testInvalidMenuChoice");
+        // Input for an invalid menu choice (0) followed by a valid exit choice (4)
+        String testInput = "0\n4\n";
+
+        Scanner testScanner = new Scanner(testInput);
+
+        int choice = Movie.displayMenu(testScanner);
+
+        if (choice == 0) {
+            System.out.println("testInvalidMenuChoice PASSED");
+            passed++;
+        } else {
+            System.out.println("testInvalidMenuChoice FAILED");
+            failed++;
+        }
+    }
 }
