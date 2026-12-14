@@ -44,7 +44,8 @@ public class MovieTests {
 
         Movie.viewMovies(MovieProg.getMovies());
 
-        if (MovieProg.getMovies()[0].getAvailableSeats() == 9) {
+        if (MovieProg.bookingCount == 1 && MovieProg.bookings[0] != null
+                && MovieProg.getMovies()[0].getAvailableSeats() == 9) {
             System.out.println("testBookTickets PASSED");
             passed++;
         } else {
