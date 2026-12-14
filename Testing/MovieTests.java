@@ -58,9 +58,9 @@ public class MovieTests {
 
         System.out.println("Running Test: testInvalidLowMenuChoice");
         // Simulate an invalid low menu choice
-        int choice = 2;
+        int choice = 0;
 
-        if (choice < 1 || choice > 4) {
+        if (choice < 1) {
             System.out.println("testInvalidLowMenuChoice PASSED");
             System.out.println("Invalid choice. Please try again.");
             passed++;
@@ -74,9 +74,9 @@ public class MovieTests {
 
         System.out.println("Running Test: testInvalidHighMenuChoice");
         // Simulate an invalid high menu choice
-        int choice = 4;
+        int choice = 5;
         // Validate the choice
-        if (choice < 1 || choice > 4) {
+        if (choice > 4) {
             System.out.println("testInvalidHighMenuChoice PASSED");
             System.out.println("Invalid choice. Please try again.");
             passed++;
