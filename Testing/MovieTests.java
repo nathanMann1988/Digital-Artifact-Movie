@@ -58,7 +58,7 @@ public class MovieTests {
 
         System.out.println("Running Test: testInvalidLowMenuChoice");
         // Simulate an invalid low menu choice
-        int choice = 0;
+        int choice = 2;
 
         if (choice < 1 || choice > 4) {
             System.out.println("testInvalidLowMenuChoice PASSED");
@@ -74,7 +74,7 @@ public class MovieTests {
 
         System.out.println("Running Test: testInvalidHighMenuChoice");
         // Simulate an invalid high menu choice
-        int choice = 5;
+        int choice = 4;
         // Validate the choice
         if (choice < 1 || choice > 4) {
             System.out.println("testInvalidHighMenuChoice PASSED");
@@ -136,10 +136,10 @@ public class MovieTests {
 
         // Reset booking data
         MovieProg.bookingCount = 0;
-        MovieProg.bookings = new Booking[100];
+        MovieProg.bookings = new Booking[10];
 
         // Movie 1, 2 tickets, empty name, invalid name, valid name
-        String testInput = "1\n2\n\nNathan123\nNathan\n";
+        String testInput = "1\n2\n\n123\nNathan\n";
         
         Scanner testScanner = new Scanner(testInput);
 

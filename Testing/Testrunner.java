@@ -2,6 +2,8 @@ package Testing;
 public class Testrunner {
     
     public static void main(String[] args) {
+        
+        //Comment out any tests which don't want to be run
         MovieTests.testViewMovies();
         MovieTests.testInvalidLowMenuChoice();
         MovieTests.testInvalidHighMenuChoice();
