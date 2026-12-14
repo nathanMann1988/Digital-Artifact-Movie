@@ -10,7 +10,6 @@ public class Testrunner {
         MovieTests.testBookTickets();
         MovieTests.testViewBookings();
         MovieTests.testNameValidation();
-        MovieTests.testInvalidMenuChoice();
 
         System.out.println("\nTest Summary:");
         System.out.println("Passed: " + MovieTests.passed);

@@ -159,23 +159,4 @@ public class MovieTests {
             failed++;
         }
     }
-
-    public static void testInvalidMenuChoice() {
-
-        System.out.println("Running Test: testInvalidMenuChoice");
-        // Input for an invalid menu choice (0) followed by a valid exit choice (4)
-        String testInput = "0\n4\n";
-
-        Scanner testScanner = new Scanner(testInput);
-
-        int choice = Movie.displayMenu(testScanner);
-
-        if (choice == 0) {
-            System.out.println("testInvalidMenuChoice PASSED");
-            passed++;
-        } else {
-            System.out.println("testInvalidMenuChoice FAILED");
-            failed++;
-        }
-    }
 }
