@@ -37,12 +37,15 @@ public class MovieProg {
                     Booking.viewBookings();
                     break;
                 case 4:
+                    Booking.cancelBooking(movies, userinput);
+                    break;
+                case 5:
                     System.out.println("Thank you for visiting. Goodbye");
                     break;
                 default:
                     System.out.println("Invalid choice. Please try again.");
             }
 
-        } while (choice != 4);
+        } while (choice != 5);
     }
 }
