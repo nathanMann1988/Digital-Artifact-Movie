@@ -3,15 +3,28 @@ import java.util.Scanner;
 
 public class Movie {
 
-    public int availableSeats;
-    public String title;
-    public double ticketPrice;
+    private int availableSeats;
+    private String title;
+    private double ticketPrice;
 
     // Constructor
     public Movie(String title, int availableSeats, double ticketPrice) {
         this.title = title;
         this.availableSeats = availableSeats;
         this.ticketPrice = ticketPrice;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+    public int getAvailableSeats() {
+        return availableSeats;
+    }
+    public double getTicketPrice() {
+        return ticketPrice;
+    }
+    public void setAvailableSeats(int availableSeats) {
+        this.availableSeats = availableSeats;
     }
 
     // Method to display menu

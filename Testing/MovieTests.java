@@ -18,9 +18,9 @@ public class MovieTests {
         Movie.viewMovies(MovieProg.getMovies());
         // Validate the output by checking the movie titles and their details
         if (MovieProg.getMovies().length == 3
-                && MovieProg.getMovies()[0].title.equals("Batman")
-                && MovieProg.getMovies()[1].title.equals("Superman")
-                && MovieProg.getMovies()[2].title.equals("Spongebob")) {
+                && MovieProg.getMovies()[0].getTitle().equals("Batman")
+                && MovieProg.getMovies()[1].getTitle().equals("Superman")
+                && MovieProg.getMovies()[2].getTitle().equals("Spongebob")) {
 
             System.out.println("testViewMovies PASSED");
             passed++;
@@ -44,12 +44,12 @@ public class MovieTests {
 
         Movie.viewMovies(MovieProg.getMovies());
 
-        if (MovieProg.getMovies()[0].availableSeats == 9) {
+        if (MovieProg.getMovies()[0].getAvailableSeats() == 9) {
             System.out.println("testBookTickets PASSED");
             passed++;
         } else {
             System.out.println("testBookTickets FAILED");
-            System.out.println("Expected Seats: 9, Actual Seats" + MovieProg.getMovies()[0].availableSeats);
+            System.out.println("Expected Seats: 9, Actual Seats" + MovieProg.getMovies()[0].getAvailableSeats());
             failed++;
         }
     }
@@ -148,7 +148,7 @@ public class MovieTests {
 
         if (MovieProg.bookingCount == 1
                 && MovieProg.bookings[0] != null
-                && testMovies[0].availableSeats == 8) {
+                && testMovies[0].getAvailableSeats() == 8) {
 
             System.out.println("testNameValidation PASSED");
             passed++;

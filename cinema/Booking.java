@@ -28,9 +28,9 @@ public class Booking {
 
         System.out.println("=====Available Movies=====");
         for (int i = 0; i < movies.length; i++) {
-            System.out.println((i + 1) + "." + movies[i].title);
-            System.out.println("Seats Available: " + movies[i].availableSeats);
-            System.out.println("Ticket Price: " + movies[i].ticketPrice);
+            System.out.println((i + 1) + "." + movies[i].getTitle());
+            System.out.println("Seats Available: " + movies[i].getAvailableSeats());
+            System.out.println("Ticket Price: " + movies[i].getTicketPrice());
             System.out.println();
         }
 
@@ -45,23 +45,23 @@ public class Booking {
         // Get the selected movie
         Movie selectedMovie = movies[movieChoice - 1];
         // Check if there are available seats for the selected movie
-        if (selectedMovie.availableSeats <= 0) {
-            System.out.println("Sorry, no seats available for " + selectedMovie.title);
+        if (selectedMovie.getAvailableSeats() <= 0) {
+            System.out.println("Sorry, no seats available for " + selectedMovie.getTitle());
             return;
         }
         System.out.println("Enter the number of tickets you want to book: ");
         int ticketsToBook = userinput.nextInt();
         userinput.nextLine();
 
-        if (ticketsToBook <= 0 || ticketsToBook > selectedMovie.availableSeats) {
+        if (ticketsToBook <= 0 || ticketsToBook > selectedMovie.getAvailableSeats()) {
             System.out.println("Invalid number of tickets. Please try again.");
             return;
         }
         // reduce the available seats for the selected movie
-        selectedMovie.availableSeats -= ticketsToBook;
+        selectedMovie.setAvailableSeats(selectedMovie.getAvailableSeats() - ticketsToBook);
         // calculate the total cost of the booking
-        double totalCost = ticketsToBook * selectedMovie.ticketPrice;
-        
+        double totalCost = ticketsToBook * selectedMovie.getTicketPrice();
+
         // prompt the user to enter their name for the booking
         System.out.println("Enter your name: ");
         String customerName = userinput.nextLine();
@@ -76,11 +76,11 @@ public class Booking {
         }
 
         // Create a new booking and add it to the bookings array
-        Booking booking = new Booking(customerName, selectedMovie.title, ticketsToBook, totalCost);
+        Booking booking = new Booking(customerName, selectedMovie.getTitle(), ticketsToBook, totalCost);
         MovieProg.bookings[MovieProg.bookingCount] = booking;
         MovieProg.bookingCount++;
 
-        System.out.println("Successfully booked " + ticketsToBook + " tickets for " + selectedMovie.title);
+        System.out.println("Successfully booked " + ticketsToBook + " tickets for " + selectedMovie.getTitle());
         System.out.println("Total cost: £" + totalCost);
 
     }
