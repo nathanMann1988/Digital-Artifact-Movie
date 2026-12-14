@@ -52,9 +52,9 @@ public class Movie {
         System.out.println("=====Available Movies=====");
 
         for (int i = 0; i < movies.length; i++) {
-            System.out.println((i + 1) + "." + movies[i].title);
-            System.out.println("Seats Available: " + movies[i].availableSeats);
-            System.out.println("Ticket Price: " + movies[i].ticketPrice);
+            System.out.println((i + 1) + "." + movies[i].getTitle());
+            System.out.println("Seats Available: " + movies[i].getAvailableSeats());
+            System.out.println("Ticket Price: " + movies[i].getTicketPrice());
             System.out.println();
         }
 
