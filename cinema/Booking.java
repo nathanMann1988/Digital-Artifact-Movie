@@ -8,9 +8,7 @@ public class Booking {
     private double totalCost;
 
     // Constructor
-
-    public Booking(String customerName, String movieTitle,
-            int ticketsBooked, double totalCost) {
+    public Booking(String customerName, String movieTitle, int ticketsBooked, double totalCost) {
         this.customerName = customerName;
         this.movieTitle = movieTitle;
         this.ticketsBooked = ticketsBooked;
