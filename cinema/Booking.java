@@ -1,4 +1,5 @@
 package cinema;
+
 import java.util.Scanner;
 
 public class Booking {
@@ -65,7 +66,7 @@ public class Booking {
         // prompt the user to enter their name for the booking
         System.out.println("Enter your name: ");
         String customerName = userinput.nextLine();
-        
+
         while (customerName.isEmpty()) {
             System.out.println("Name cannot be empty. Please try again.");
             customerName = userinput.nextLine();
@@ -99,35 +100,5 @@ public class Booking {
         }
     }
 
-    public static void cancelBooking(Movie[] movies, Scanner userinput) {
-        if (MovieProg.bookingCount == 0) {
-            System.out.println("No bookings found.");
-            return;
-        }
-        System.out.println("Enter Customer name to cancel booking:");
-        String name = userinput.nextLine();
-
-        for(int i = 0; i< MovieProg.bookingCount; i++){
-            if(MovieProg.bookings[i].customerName.equalsIgnoreCase(name)){
-                // Increase the available seats for the movie
-                for(int j = 0; j < movies.length; j++){
-                    if(movies[j].getTitle().equalsIgnoreCase(MovieProg.bookings[i].movieTitle)){
-                        movies[j].setAvailableSeats(movies[j].getAvailableSeats() + MovieProg.bookings[i].ticketsBooked);
-                        break;
-                    }
-                }
-                // Remove the booking from the array
-                for(int k = i; k < MovieProg.bookingCount - 1; k++){
-                    MovieProg.bookings[k] = MovieProg.bookings[k + 1];
-                }
-                // Decrease the booking count and set the last booking to null
-                MovieProg.bookings[MovieProg.bookingCount - 1] = null;
-                MovieProg.bookingCount--;
-                System.out.println("Booking cancelled successfully.");
-                return;
-            }
-        }
-        System.out.println("No booking found.");
-    }
 
 }
