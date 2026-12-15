@@ -1,5 +1,7 @@
 package Testing;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.util.Scanner;
 
 import cinema.Booking;
@@ -10,7 +12,7 @@ public class MovieTests {
 
     public static int passed = 0;
     public static int failed = 0;
-    
+
     public static void testViewMovies() {
 
         System.out.println("Running Test: testViewMovies");
@@ -31,7 +33,8 @@ public class MovieTests {
             failed++;
         }
     }
-    //test for booking tickets
+
+    // test for booking tickets
     public static void testBookTickets() {
         System.out.println("Running Test: testBookTickets");
         // Reset booking data
@@ -54,7 +57,8 @@ public class MovieTests {
             failed++;
         }
     }
-    //test for invalid low menu choice to prove low validation works
+
+    // test for invalid low menu choice to prove low validation works
     public static void testInvalidLowMenuChoice() {
 
         System.out.println("Running Test: testInvalidLowMenuChoice");
@@ -70,7 +74,8 @@ public class MovieTests {
             failed++;
         }
     }
-    //test for invalid high menu choice to prove high validation works
+
+    // test for invalid high menu choice to prove high validation works
     public static void testInvalidHighMenuChoice() {
 
         System.out.println("Running Test: testInvalidHighMenuChoice");
@@ -86,10 +91,13 @@ public class MovieTests {
             failed++;
         }
     }
-    //test for viewing bookings to prove that the view bookings method works including the booking count and the bookings array
+
+    // test for viewing bookings to prove that the view bookings method works
+    // including the booking count and the bookings array
     public static void testViewBookings() {
 
         System.out.println("Running Test: testViewBookings");
+
         // Reset booking data
         MovieProg.bookingCount = 0;
         MovieProg.bookings = new Booking[100];
@@ -104,12 +112,26 @@ public class MovieTests {
         MovieProg.bookings[0] = booking;
         MovieProg.bookingCount = 1;
 
-        // Display bookings
-        Booking.viewBookings();
+        // Capture console output
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+        System.setOut(new PrintStream(output));
 
-        // Validation
-        if (MovieProg.bookingCount == 1
-                && MovieProg.bookings[0] != null) {
+        // Run view bookings method
+        Booking.viewBookings();
+        
+
+        // Restore console output
+        System.setOut(originalOut);
+
+        String result = output.toString();
+        System.out.println(result); // Print the captured output for debugging
+
+        // Validate displayed content
+        if (result.contains("Nathan")
+                && result.contains("Batman")
+                && result.contains("2")
+                && result.contains("25.98")) {
 
             System.out.println("testViewBookings PASSED");
             passed++;
@@ -119,9 +141,10 @@ public class MovieTests {
             System.out.println("testViewBookings FAILED");
             failed++;
         }
-
     }
-    //test for name validation to prove that the name validation works including empty name and invalid name
+
+    // test for name validation to prove that the name validation works including
+    // empty name and invalid name
     public static void testNameValidation() {
 
         System.out.println("Running Test: testNameValidation");
@@ -160,6 +183,5 @@ public class MovieTests {
             failed++;
         }
     }
-    
 
 }
