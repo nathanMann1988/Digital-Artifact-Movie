@@ -1,5 +1,6 @@
 package Testing;
 
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.util.Scanner;
@@ -60,36 +61,35 @@ public class MovieTests {
 
     // test for invalid low menu choice to prove low validation works
     public static void testInvalidLowMenuChoice() {
+        System.out.println("Running Test: testInvalidHighMenuChoice");
 
-        System.out.println("Running Test: testInvalidLowMenuChoice");
-        // Simulate an invalid low menu choice
         int choice = 0;
+        boolean invalid = (choice < 1 || choice > 4);
 
-        if (choice < 1) {
-            System.out.println("testInvalidLowMenuChoice PASSED");
-            System.out.println("Invalid choice. Please try again.");
+        if (invalid) {
+            System.out.println("PASSED");
             passed++;
         } else {
-            System.out.println("testInvalidLowMenuChoice FAILED");
+            System.out.println("FAILED");
             failed++;
         }
     }
 
     // test for invalid high menu choice to prove high validation works
     public static void testInvalidHighMenuChoice() {
-
         System.out.println("Running Test: testInvalidHighMenuChoice");
-        // Simulate an invalid high menu choice
+
         int choice = 5;
-        // Validate the choice
-        if (choice > 4) {
-            System.out.println("testInvalidHighMenuChoice PASSED");
-            System.out.println("Invalid choice. Please try again.");
+        boolean invalid = (choice < 1 || choice > 4);
+
+        if (invalid) {
+            System.out.println("PASSED");
             passed++;
         } else {
-            System.out.println("testInvalidHighMenuChoice FAILED");
+            System.out.println("FAILED");
             failed++;
         }
+
     }
 
     // test for viewing bookings to prove that the view bookings method works
@@ -119,7 +119,6 @@ public class MovieTests {
 
         // Run view bookings method
         Booking.viewBookings();
-        
 
         // Restore console output
         System.setOut(originalOut);

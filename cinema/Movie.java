@@ -13,7 +13,7 @@ public class Movie {
         this.availableSeats = availableSeats;
         this.ticketPrice = ticketPrice;
     }
-
+    
     public String getTitle() {
         return title;
     }
