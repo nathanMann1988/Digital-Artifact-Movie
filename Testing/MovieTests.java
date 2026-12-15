@@ -88,7 +88,6 @@ public class MovieTests {
     }
 
     // test for viewing bookings to prove that the view bookings method works
-    // including the booking count and the bookings array
     public static void testViewBookings() {
 
         System.out.println("Running Test: testViewBookings");
@@ -137,8 +136,7 @@ public class MovieTests {
         }
     }
 
-    // test for name validation to prove that the name validation works including
-    // empty name and invalid name
+    // test for name validation to prove that the name validation works including empty name and invalid name
     public static void testNameValidation() {
 
         System.out.println("Running Test: testNameValidation");
