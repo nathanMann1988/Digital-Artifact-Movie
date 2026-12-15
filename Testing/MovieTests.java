@@ -10,7 +10,7 @@ public class MovieTests {
 
     public static int passed = 0;
     public static int failed = 0;
-
+    
     public static void testViewMovies() {
 
         System.out.println("Running Test: testViewMovies");
@@ -31,7 +31,7 @@ public class MovieTests {
             failed++;
         }
     }
-
+    //test for booking tickets
     public static void testBookTickets() {
         System.out.println("Running Test: testBookTickets");
         // Reset booking data
@@ -54,7 +54,7 @@ public class MovieTests {
             failed++;
         }
     }
-
+    //test for invalid low menu choice to prove low validation works
     public static void testInvalidLowMenuChoice() {
 
         System.out.println("Running Test: testInvalidLowMenuChoice");
@@ -70,7 +70,7 @@ public class MovieTests {
             failed++;
         }
     }
-
+    //test for invalid high menu choice to prove high validation works
     public static void testInvalidHighMenuChoice() {
 
         System.out.println("Running Test: testInvalidHighMenuChoice");
@@ -86,7 +86,7 @@ public class MovieTests {
             failed++;
         }
     }
-
+    //test for viewing bookings to prove that the view bookings method works including the booking count and the bookings array
     public static void testViewBookings() {
 
         System.out.println("Running Test: testViewBookings");
@@ -121,7 +121,7 @@ public class MovieTests {
         }
 
     }
-
+    //test for name validation to prove that the name validation works including empty name and invalid name
     public static void testNameValidation() {
 
         System.out.println("Running Test: testNameValidation");
