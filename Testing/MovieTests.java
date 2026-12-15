@@ -1,6 +1,5 @@
 package Testing;
 
-import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.util.Scanner;
@@ -77,6 +76,7 @@ public class MovieTests {
         System.setOut(originalOut);
 
         String result = output.toString();
+        System.out.println(result); // Print the captured output for debugging
 
         if (result.contains("Invalid choice. Please try again.")) {
             System.out.println("PASSED");
