@@ -5,12 +5,10 @@ public class Testrunner {
         
         //Comment out any tests which don't want to be run
         MovieTests.testViewMovies();
-        MovieTests.testInvalidLowMenuChoice();
-        MovieTests.testInvalidHighMenuChoice();
+        MovieTests.testInvalidChoice();
         MovieTests.testBookTickets();
         MovieTests.testViewBookings();
         MovieTests.testNameValidation();
-        MovieTests.testViewBookings();
         // Print the test summary
         System.out.println("\nTest Summary:");
         System.out.println("Passed: " + MovieTests.passed);

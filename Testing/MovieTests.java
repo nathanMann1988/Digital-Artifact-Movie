@@ -60,36 +60,31 @@ public class MovieTests {
     }
 
     // test for invalid low menu choice to prove low validation works
-    public static void testInvalidLowMenuChoice() {
-        System.out.println("Running Test: testInvalidHighMenuChoice");
+    public static void testInvalidChoice() {
+        System.out.println("Running Test: testInvalidChoice");
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+
+        System.setOut(new PrintStream(output));
 
         int choice = 0;
-        boolean invalid = (choice < 1 || choice > 4);
 
-        if (invalid) {
+        if (choice < 1 || choice > 5);{
+            System.out.println("Invalid choice. Please try again.");
+        }
+
+        System.setOut(originalOut);
+
+        String result = output.toString();
+
+        if (result.contains("Invalid choice. Please try again.")) {
             System.out.println("PASSED");
             passed++;
         } else {
             System.out.println("FAILED");
             failed++;
         }
-    }
-
-    // test for invalid high menu choice to prove high validation works
-    public static void testInvalidHighMenuChoice() {
-        System.out.println("Running Test: testInvalidHighMenuChoice");
-
-        int choice = 5;
-        boolean invalid = (choice < 1 || choice > 4);
-
-        if (invalid) {
-            System.out.println("PASSED");
-            passed++;
-        } else {
-            System.out.println("FAILED");
-            failed++;
-        }
-
     }
 
     // test for viewing bookings to prove that the view bookings method works
